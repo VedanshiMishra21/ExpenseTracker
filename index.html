@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f3f5ef">
+	<title>Expense Tracker</title>
+	<link rel="stylesheet" href="css/style.css">
+	<script src="js/script.js" defer></script>
+</head>
+<body>
+	<main class="app-shell" id="app" hidden>
+		<header class="page-header">
+			<div>
+				<p class="eyebrow">PERSONAL FINANCE</p>
+				<h1>Expense tracker</h1>
+				<p class="header-copy">A clear view of where your money goes.</p>
+			</div>
+			<div class="total-panel" aria-live="polite">
+				<span class="total-label">Total expenses</span>
+				<strong class="total-value" id="expense-total">INR ₹0.00</strong>
+				<span class="total-note">All categories</span>
+			</div>
+		</header>
+
+		<p class="storage-error" id="storage-error" role="alert" hidden></p>
+
+		<section class="workspace" aria-label="Expense management">
+			<section class="entry-panel" aria-labelledby="form-heading">
+				<div class="section-heading">
+					<p class="eyebrow" id="form-kicker">NEW RECORD</p>
+					<h2 id="form-heading">Add an expense</h2>
+				</div>
+
+				<form id="expense-form" novalidate>
+					<div class="field-group">
+						<label for="expense-title">Title</label>
+						<input id="expense-title" name="title" type="text" maxlength="120" autocomplete="off" required>
+					</div>
+					<div class="field-row">
+						<div class="field-group">
+							<label for="expense-amount">Amount</label>
+							<div class="amount-input">
+								<span aria-hidden="true">₹</span>
+								<input id="expense-amount" name="amount" type="text" inputmode="decimal" maxlength="18" placeholder="0.00" autocomplete="off" required>
+							</div>
+							<span class="field-hint">INR, up to 2 decimal places</span>
+						</div>
+						<div class="field-group">
+							<label for="expense-date">Date</label>
+							<input id="expense-date" name="date" type="date" required>
+						</div>
+					</div>
+					<div class="field-group">
+						<label for="expense-category">Category</label>
+						<input id="expense-category" name="category" type="text" maxlength="60" autocomplete="off" required>
+					</div>
+					<p class="form-feedback" id="form-feedback" role="alert" hidden></p>
+					<div class="form-actions">
+						<button class="primary-button" id="submit-button" type="submit">Add expense</button>
+						<button class="text-button" id="cancel-edit" type="button" hidden>Cancel edit</button>
+					</div>
+				</form>
+			</section>
+
+			<section class="list-panel" aria-labelledby="list-heading">
+				<div class="list-toolbar">
+					<div class="section-heading">
+						<p class="eyebrow">YOUR RECORDS</p>
+						<h2 id="list-heading">Expenses</h2>
+					</div>
+					<div class="filter-group">
+						<label for="category-filter">Category</label>
+						<select id="category-filter" aria-label="Filter expenses by category">
+							<option value="">All categories</option>
+						</select>
+					</div>
+				</div>
+				<p class="list-feedback" id="list-feedback" role="status" aria-live="polite"></p>
+				<ul class="expense-list" id="expense-list" aria-label="Expense records"></ul>
+			</section>
+		</section>
+	</main>
+
+	<main class="loading-state" id="loading-state" aria-live="polite">
+		<p class="eyebrow">PERSONAL FINANCE</p>
+		<p>Loading expenses...</p>
+	</main>
+	<p class="storage-blocked" id="storage-blocked" role="alert" hidden></p>
+</body>
+</html>
